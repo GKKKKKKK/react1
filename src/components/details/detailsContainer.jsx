@@ -11,6 +11,8 @@ import { useTableCtx } from "../table/tableContext";
 import S3Images from "../images/ImageGen";
 import DeleteEntry from "./DeleteEntry";
 import CreatePDF from "./CreatePDF";
+import { useAuth } from "react-oidc-context";
+
 
 const DetailsContainer = ({
   selectedRowData,
@@ -24,6 +26,12 @@ const DetailsContainer = ({
   const [editOpen, setEditOpen] = useState(false);
   const [editData, setEditData] = useState(selectedRowData);
   const { allColumns } = useTableCtx();
+
+  const auth = useAuth();
+  const isAdmin = auth.user?.profile?.["cognito:groups"]?.includes("Admin") || false;
+
+  console.log(" User groups:", auth.user?.profile?.["cognito:groups"]);
+  console.log(" isAdmin:", isAdmin);
 
   const handleEditEntry = () => {
     setEditData(selectedRowData);
@@ -41,26 +49,29 @@ const DetailsContainer = ({
           selectedRowData={selectedRowData} 
           allColumns={allColumns} 
         />
-        <Button
-          variant="outlined"
-          color="primary"
-          onClick={() => {
-            setEditOpen((prev) => !prev);
-            handleEditEntry();
-          }}
-        >
-          Edit Entry
-        </Button>
 
-        <DeleteEntry
-          selectedRowData={selectedRowData}
-          setShowDetails={setShowDetails}
-          setSelectedRowId={setSelectedRowId}
-          setSelectedRowData={setSelectedRowData}
-          fetchTableData={fetchTableData}
-        />
+        {isAdmin && (
+          <>
+            <Button
+              variant="outlined"
+              color="primary"
+              onClick={() => {
+                setEditOpen((prev) => !prev);
+                handleEditEntry();
+              }}
+            >
+              Edit Entry
+            </Button>
 
-
+            <DeleteEntry
+              selectedRowData={selectedRowData}
+              setShowDetails={setShowDetails}
+              setSelectedRowId={setSelectedRowId}
+              setSelectedRowData={setSelectedRowData}
+              fetchTableData={fetchTableData}
+            />
+          </>
+        )}
       </Box>
       <Paper sx={{ p: 3 }}>
         <h2>

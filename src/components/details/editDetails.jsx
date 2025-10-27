@@ -1,4 +1,4 @@
-// ts-check
+
 import { useState } from "react";
 import {
   Dialog,
@@ -12,7 +12,7 @@ import {
 import {formatRow} from "../table/utils";
 import { dataApiUrl } from "../../App";
 
-// 🔑 Map UI labels → DB column names
+//  Map UI labels → DB column names
 const fieldMap = {
   "Technology platform": "technology_platform",
   "Insight name": "insight_name",
@@ -57,7 +57,7 @@ const EditDetails = ({
 
   const handleEditSave = async () => {
     try {
-      // 🔑 Map UI labels → DB column names
+      //  Map UI labels → DB column names
       const mappedData = Object.fromEntries(
         Object.entries(editData).map(([label, value]) => [
           fieldMap[label] || label,
@@ -79,7 +79,7 @@ const EditDetails = ({
 
       setEditOpen(false);
 
-      // 🔄 Refresh table from backend
+      //  Refresh table from backend
       fetch(`${dataApiUrl}/data`)
         .then((res) => res.json())
         .then((data) => {

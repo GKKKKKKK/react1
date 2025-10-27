@@ -1,11 +1,12 @@
-// ts-check
 import { Button } from "@mui/material";
+import { Tooltip } from "@mui/material";
 import { useState } from "react";
 import CreateEntryDialog from "./createEntryDialog";
 import { dataApiUrl } from "../../../App";
 import { useTableCtx } from "../tableContext";
+import { useAuth } from "react-oidc-context";
 
-// 🔑 NEW: Map UI labels -> DB column names
+//  Map UI labels -> DB column names
 const fieldMap = {
   "Technology platform": "technology_platform",
   "Insight name": "insight_name",
@@ -48,8 +49,15 @@ const CreateEntry = () => {
         )
     )
   );
+  const auth = useAuth();
+  const isAdmin = auth.user?.profile?.["cognito:groups"]?.includes("Admin");
+  console.log("🧾 Admin test profile:", auth.user?.profile);
+  console.log("🧾 Groups value type:", typeof auth.user?.profile?.["cognito:groups"]);
+  console.log("🧾 Groups value:", auth.user?.profile?.["cognito:groups"]);
+  
 
   const handleCreateOpen = () => {
+    if (!isAdmin) return; // prevent non-admins from opening dialog
     setCreateData(
       Object.fromEntries(
         allColumns
@@ -75,11 +83,11 @@ const CreateEntry = () => {
       const mappedData = Object.fromEntries(
         Object.entries(createData).map(([label, value]) => [
           fieldMap[label] || label,
-          value || "", // ✅ ensure empty string instead of null
+          value || "", //  ensure empty string instead of null
         ])
       );
 
-      console.log("Payload being sent:", mappedData); // 🔍 debug
+      console.log("Payload being sent:", mappedData); //  debug
 
       const response = await fetch(`${dataApiUrl}/entries`, {
         method: "POST",
@@ -102,9 +110,17 @@ const CreateEntry = () => {
 
   return (
     <>
-      <Button variant="contained" color="primary" onClick={handleCreateOpen}>
-        CREATE NEW ENTRY
-      </Button>
+      {isAdmin && (
+        <Button
+          variant="contained"
+          color="primary"
+          onClick={handleCreateOpen}
+        >
+          CREATE NEW ENTRY
+        </Button>
+      )}
+
+
       <CreateEntryDialog
         handleCreateChange={handleCreateChange}
         createData={createData}

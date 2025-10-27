@@ -45,11 +45,6 @@ export default function DetailsPage() {
   const navigate = useNavigate();
   const [row, setRow] = useState(null);
 
-  useEffect(() => {
-    fetch(`${dataApiUrlapiUrl}/data`)
-      .then((res) => res.json())
-      .then((data) => setRow(data[parseInt(id, 10) - 1]));
-  }, [id]);
 
   const handleDownloadPDF = async () => {
     const input = document.getElementById("details-pdf-content");

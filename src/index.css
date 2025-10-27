@@ -32,9 +32,7 @@ html, body #root {
   box-sizing: border-box;
 }
 
-#root {
-  background-color: red;
-}
+
 
 h1 {
   font-size: 3.2em;

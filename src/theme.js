@@ -101,13 +101,13 @@ const theme = createTheme({
       contrastText: "#ffffff",
     },
     background: {
-      default: "#c45a5aff",
+      default: "#ffffffff",
       paper: "#ffffff",
     },
   },
 
   components: {
-    // ✅ Table header (force stronger style override)
+    //  Table header (force stronger style override)
     MuiTableCell: {
       styleOverrides: {
         head: {
@@ -145,4 +145,4 @@ const theme = createTheme({
   },
 });
 
-export default darkTheme;
+export default theme;
